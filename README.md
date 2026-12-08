@@ -49,3 +49,15 @@ src/main/resources/
 
 Toutes vos classes vont dans `fr.unilasalle.mediatheque` ou un de ses
 sous-packages. En dehors, Spring ne les voit pas.
+
+## Corrigés
+
+Le corrigé de chaque séance est publié après la séance, sur une branche :
+`etape-4` pour M4, et ainsi de suite. Sur GitHub, choisissez la branche dans le
+menu **main** en haut à gauche ; **Code > Download ZIP** télécharge alors le
+corrigé. Avec Git :
+
+```bash
+git fetch https://github.com/Scarwxk/mediatheque-depart.git etape-4
+git checkout -b etape-4 FETCH_HEAD
+```
