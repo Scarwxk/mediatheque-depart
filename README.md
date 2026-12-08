@@ -1,9 +1,11 @@
 # Médiathèque : projet de départ
 
 Projet de départ du module POO & Java (UniLaSalle Amiens, I3ARIOC 2026-2027).
-Spring Boot 4, Java 25, Maven. C'est le projet que génère start.spring.io en
-M4 (Spring Web, Spring Data JPA, H2 Database, Validation), avec en plus les
-packages `modele` et `web`, encore vides.
+Spring Boot 4, Java 25, Maven.
+
+**Branche `etape-4` : le corrigé de la séance M4.** La classe `Livre`, le
+contrôleur `LivreController` avec `GET /api/livres` et `GET /api/livres/compte`,
+et une collection Bruno dans `bruno/`.
 
 ## Récupérer le projet
 
@@ -25,9 +27,8 @@ Sans compte GitHub : **Code > Download ZIP**, puis décompressez l'archive.
 4. Ouvrez `src/main/java/fr/unilasalle/mediatheque/MediathequeApplication.java`
    et cliquez sur le triangle vert à gauche de `public class`.
 
-La console affiche `Started MediathequeApplication`, et http://localhost:8080
-une « Whitelabel Error Page » (404). C'est normal : aucune adresse n'est encore
-définie.
+La console affiche `Started MediathequeApplication`. Ouvrez
+http://localhost:8080/api/livres : le navigateur affiche la liste en JSON.
 
 Sans IntelliJ, depuis le dossier du projet :
 
@@ -41,11 +42,21 @@ Sans IntelliJ, depuis le dossier du projet :
 pom.xml                         le projet pour Maven : Java 25, dépendances
 src/main/java/fr/unilasalle/mediatheque/
     MediathequeApplication.java le point de départ, à ne pas modifier
-    modele/                     vos classes métier (Livre, en M4)
-    web/                        vos contrôleurs (LivreController, en M4)
+    modele/Livre.java           un livre : titre, auteur, année
+    web/LivreController.java    les adresses /api/livres
 src/main/resources/
     application.properties      les réglages
+bruno/                          les requêtes à ouvrir dans Bruno
 ```
+
+## Adresses
+
+| Méthode | URL | Rôle | Réponse |
+|---|---|---|---|
+| GET | `/api/livres` | Liste des livres | `[{"titre":"Les Misérables","auteur":"Victor Hugo","annee":1862}, ...]` |
+| GET | `/api/livres/compte` | Nombre de livres | `3` |
+
+Dans Bruno : **Open Collection**, puis choisissez le dossier `bruno/` du projet.
 
 Toutes vos classes vont dans `fr.unilasalle.mediatheque` ou un de ses
 sous-packages. En dehors, Spring ne les voit pas.
