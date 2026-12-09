@@ -1,0 +1,11 @@
+meta {
+  name: Emprunter un document déjà emprunté (409)
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://localhost:8080/api/documents/3/emprunt?emprunteur=Alice
+  body: none
+  auth: none
+}

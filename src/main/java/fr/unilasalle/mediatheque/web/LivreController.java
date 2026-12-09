@@ -1,6 +1,5 @@
 package fr.unilasalle.mediatheque.web;
 
-import fr.unilasalle.mediatheque.modele.Emprunt;
 import fr.unilasalle.mediatheque.modele.Livre;
 import fr.unilasalle.mediatheque.service.LivreService;
 import jakarta.validation.Valid;
@@ -63,15 +62,5 @@ public class LivreController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void supprimer(@PathVariable Long id) {
         livreService.supprimer(id);
-    }
-
-    @PostMapping("/{id}/emprunt")
-    public Emprunt emprunter(@PathVariable Long id, @RequestParam String emprunteur) {
-        return livreService.emprunter(id, emprunteur);
-    }
-
-    @PostMapping("/{id}/retour")
-    public Livre retourner(@PathVariable Long id) {
-        return livreService.retourner(id);
     }
 }

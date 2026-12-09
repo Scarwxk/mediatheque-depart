@@ -16,7 +16,7 @@ public class Emprunt {
     private Long id;
 
     @ManyToOne
-    private Livre livre;
+    private Document document;
 
     private String emprunteur;
     private LocalDate dateEmprunt;
@@ -25,8 +25,8 @@ public class Emprunt {
     public Emprunt() {
     }
 
-    public Emprunt(Livre livre, String emprunteur, LocalDate dateEmprunt, LocalDate dateRetourPrevue) {
-        this.livre = livre;
+    public Emprunt(Document document, String emprunteur, LocalDate dateEmprunt, LocalDate dateRetourPrevue) {
+        this.document = document;
         this.emprunteur = emprunteur;
         this.dateEmprunt = dateEmprunt;
         this.dateRetourPrevue = dateRetourPrevue;
@@ -36,8 +36,8 @@ public class Emprunt {
         return id;
     }
 
-    public Livre getLivre() {
-        return livre;
+    public Document getDocument() {
+        return document;
     }
 
     public String getEmprunteur() {

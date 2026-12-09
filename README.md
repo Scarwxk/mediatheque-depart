@@ -1,10 +1,10 @@
-# Médiathèque : corrigé de l'étape 7
+# Médiathèque : corrigé de l'étape 8
 
 Projet du module POO & Java (UniLaSalle Amiens, I3ARIOC 2026-2027).
 Spring Boot 4, Java 25, Maven, base H2 en mémoire.
 
-**Branche `etape-7` : le corrigé de la séance M7.** Par rapport à
-`etape-6` : les entités `Auteur` et `Emprunt`, la relation `@ManyToOne`, les livres d'un auteur.
+**Branche `etape-8` : le corrigé de la séance M8.** Par rapport à
+`etape-7` : la classe abstraite `Document`, ses deux sous-classes `Livre` et `Film`, l'emprunt polymorphe (21 jours pour un livre, 7 pour un film).
 
 ## Ouvrir dans IntelliJ IDEA
 
@@ -32,17 +32,25 @@ src/main/java/fr/unilasalle/mediatheque/
     MediathequeApplication.java     le point de départ, à ne pas modifier
     modele/
         Auteur.java                 l'entité Auteur
-        Emprunt.java                un emprunt : un livre, un emprunteur, une date de retour
-        Livre.java                  l'entité Livre, une table de la base
+        Document.java               classe abstraite : ce qu'ont en commun livres et films
+        Emprunt.java                un emprunt : un document, un emprunteur, une date de retour
+        Film.java                   un film : un Document avec une durée
+        Livre.java                  un livre : un Document avec un nombre de pages
     repository/
         AuteurRepository.java       l'accès à la table auteur
+        DocumentRepository.java     l'accès à la table document
         EmpruntRepository.java      l'accès à la table emprunt
-        LivreRepository.java        l'accès à la table livre
+        FilmRepository.java         l'accès aux films (dans la table document)
+        LivreRepository.java        l'accès aux livres (dans la table document)
     service/
         AuteurService.java          les règles métier des auteurs
+        DocumentService.java        les règles métier des documents
+        FilmService.java            les règles métier des films
         LivreService.java           les règles métier des livres
     web/
         AuteurController.java       les adresses /api/auteurs
+        DocumentController.java     les adresses /api/documents
+        FilmController.java         les adresses /api/films
         LivreController.java        les adresses /api/livres
 src/main/resources/
     application.properties          les réglages
@@ -52,17 +60,52 @@ bruno/                              les requêtes à ouvrir dans Bruno
 
 ## Adresses
 
+Les erreurs renvoient un JSON avec `status` et `message`.
+
+### Livres
+
 | Méthode | URL | Rôle |
 |---|---|---|
 | GET | `/api/livres` | Liste des livres |
 | GET | `/api/livres/compte` | Nombre de livres |
-| GET | `/api/livres/recherche?mot=prince` | Livres dont le titre contient le mot |
+| GET | `/api/livres/recherche?mot=prince` | Livres dont le titre contient le mot (sans tenir compte des majuscules) |
 | GET | `/api/livres/{id}` | Un livre (404 s'il n'existe pas) |
-| POST | `/api/livres` | Crée un livre (201, 400 si le titre est vide). Corps : `{"titre": "Germinal", "annee": 1885, "auteur": {"id": 1}}` |
+| POST | `/api/livres` | Crée un livre (201, 400 si le titre est vide) |
 | PUT | `/api/livres/{id}` | Modifie un livre |
 | DELETE | `/api/livres/{id}` | Supprime un livre (204) |
-| POST | `/api/livres/{id}/emprunt?emprunteur=Alice` | Emprunte un livre pour 21 jours (409 s'il est déjà emprunté) |
-| POST | `/api/livres/{id}/retour` | Rend un livre (409 s'il n'était pas emprunté) |
+
+Exemple de corps pour `POST /api/livres` :
+
+```json
+{"titre": "La Peste", "annee": 1947, "nbPages": 352, "auteur": {"id": 3}}
+```
+
+### Films
+
+| Méthode | URL | Rôle |
+|---|---|---|
+| GET | `/api/films` | Liste des films |
+| GET | `/api/films/{id}` | Un film (404 s'il n'existe pas) |
+| POST | `/api/films` | Crée un film (201, 400 si le titre est vide) |
+
+Exemple de corps pour `POST /api/films` :
+
+```json
+{"titre": "Playtime", "annee": 1967, "dureeMinutes": 124, "auteur": {"id": 5}}
+```
+
+### Documents (livres et films ensemble)
+
+| Méthode | URL | Rôle |
+|---|---|---|
+| GET | `/api/documents` | Tous les documents |
+| POST | `/api/documents/{id}/emprunt?emprunteur=Alice` | Emprunte un document : 21 jours pour un livre, 7 pour un film (409 s'il est déjà emprunté) |
+| POST | `/api/documents/{id}/retour` | Rend un document (409 s'il n'était pas emprunté) |
+
+### Auteurs
+
+| Méthode | URL | Rôle |
+|---|---|---|
 | GET | `/api/auteurs` | Liste des auteurs |
 | GET | `/api/auteurs/{id}` | Un auteur |
 | POST | `/api/auteurs` | Crée un auteur (201). Corps : `{"nom": "Émile Zola"}` |
@@ -71,12 +114,12 @@ bruno/                              les requêtes à ouvrir dans Bruno
 ## Base de données
 
 H2 en mémoire : la base est recréée à chaque lancement à partir de `src/main/resources/data.sql`.
-Console H2 : http://localhost:8080/h2-console, URL JDBC `jdbc:h2:mem:mediatheque`, utilisateur `sa`, sans mot de passe.
+Console : http://localhost:8080/h2-console, URL JDBC `jdbc:h2:mem:mediatheque`, utilisateur `sa`, sans mot de passe.
 
 ## Bruno
 
 Dans Bruno : **Open Collection**, puis choisissez le dossier `bruno/` du projet.
-Une requête par adresse, rangées dans `livres/`, `auteurs/`, y compris
+Une requête par adresse, rangées dans `livres/`, `films/`, `documents/`, `auteurs/`, y compris
 les cas d'erreur (404, 400, 409). Les requêtes qui modifient la base se rejouent
 après un redémarrage : la base repart de `data.sql`.
 

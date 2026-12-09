@@ -1,0 +1,22 @@
+meta {
+  name: Créer un film
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/films
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titre": "Playtime",
+    "annee": 1967,
+    "dureeMinutes": 124,
+    "auteur": {
+      "id": 5
+    }
+  }
+}
