@@ -1,7 +1,8 @@
 package fr.unilasalle.mediatheque.web;
 
 import fr.unilasalle.mediatheque.modele.Livre;
-import fr.unilasalle.mediatheque.repository.LivreRepository;
+import fr.unilasalle.mediatheque.service.LivreService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,65 +14,63 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/livres")
 public class LivreController {
 
-    private final LivreRepository livreRepository;
+    private final LivreService livreService;
 
-    // Spring fournit le repository au moment de créer le contrôleur
-    public LivreController(LivreRepository livreRepository) {
-        this.livreRepository = livreRepository;
+    public LivreController(LivreService livreService) {
+        this.livreService = livreService;
     }
 
     @GetMapping
     public List<Livre> lister() {
-        return livreRepository.findAll();
+        return livreService.lister();
     }
 
     @GetMapping("/compte")
     public long compter() {
-        return livreRepository.count();
+        return livreService.compter();
     }
 
     @GetMapping("/recherche")
     public List<Livre> rechercher(@RequestParam String mot) {
-        return livreRepository.findByTitreContainingIgnoreCase(mot);
+        return livreService.rechercher(mot);
     }
 
     @GetMapping("/{id}")
     public Livre trouver(@PathVariable Long id) {
-        Optional<Livre> livre = livreRepository.findById(id);
-        if (livre.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Livre introuvable");
-        }
-        return livre.get();
+        return livreService.trouver(id);
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Livre creer(@RequestBody Livre livre) {
-        return livreRepository.save(livre);
+    public Livre creer(@Valid @RequestBody Livre livre) {
+        return livreService.creer(livre);
     }
 
     @PutMapping("/{id}")
-    public Livre modifier(@PathVariable Long id, @RequestBody Livre nouveau) {
-        Livre livre = trouver(id);
-        livre.setTitre(nouveau.getTitre());
-        livre.setAuteur(nouveau.getAuteur());
-        livre.setAnnee(nouveau.getAnnee());
-        return livreRepository.save(livre);
+    public Livre modifier(@PathVariable Long id, @Valid @RequestBody Livre livre) {
+        return livreService.modifier(id, livre);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void supprimer(@PathVariable Long id) {
-        Livre livre = trouver(id);
-        livreRepository.delete(livre);
+        livreService.supprimer(id);
+    }
+
+    @PostMapping("/{id}/emprunt")
+    public Livre emprunter(@PathVariable Long id) {
+        return livreService.emprunter(id);
+    }
+
+    @PostMapping("/{id}/retour")
+    public Livre retourner(@PathVariable Long id) {
+        return livreService.retourner(id);
     }
 }

@@ -1,10 +1,10 @@
-# Médiathèque : corrigé de l'étape 5
+# Médiathèque : corrigé de l'étape 6
 
 Projet du module POO & Java (UniLaSalle Amiens, I3ARIOC 2026-2027).
 Spring Boot 4, Java 25, Maven, base H2 en mémoire.
 
-**Branche `etape-5` : le corrigé de la séance M5.** Par rapport à
-`etape-4` : l'entité `Livre` en base H2, le repository JPA, le CRUD complet, `data.sql`, la console H2 et la recherche par mot.
+**Branche `etape-6` : le corrigé de la séance M6.** Par rapport à
+`etape-5` : la couche service (`LivreService`), l'emprunt et le retour (409), la validation du titre (400).
 
 ## Ouvrir dans IntelliJ IDEA
 
@@ -34,6 +34,8 @@ src/main/java/fr/unilasalle/mediatheque/
         Livre.java                  l'entité Livre, une table de la base
     repository/
         LivreRepository.java        l'accès à la table livre
+    service/
+        LivreService.java           les règles métier des livres
     web/
         LivreController.java        les adresses /api/livres
 src/main/resources/
@@ -50,9 +52,11 @@ bruno/                              les requêtes à ouvrir dans Bruno
 | GET | `/api/livres/compte` | Nombre de livres |
 | GET | `/api/livres/recherche?mot=prince` | Livres dont le titre contient le mot |
 | GET | `/api/livres/{id}` | Un livre (404 s'il n'existe pas) |
-| POST | `/api/livres` | Crée un livre (201) |
+| POST | `/api/livres` | Crée un livre (201, 400 si le titre est vide) |
 | PUT | `/api/livres/{id}` | Modifie un livre |
 | DELETE | `/api/livres/{id}` | Supprime un livre (204) |
+| POST | `/api/livres/{id}/emprunt` | Emprunte un livre (409 s'il est déjà emprunté) |
+| POST | `/api/livres/{id}/retour` | Rend un livre (409 s'il n'était pas emprunté) |
 
 ## Base de données
 
@@ -63,7 +67,7 @@ Console H2 : http://localhost:8080/h2-console, URL JDBC `jdbc:h2:mem:mediatheque
 
 Dans Bruno : **Open Collection**, puis choisissez le dossier `bruno/` du projet.
 Une requête par adresse, rangées dans `livres/`, y compris
-les cas d'erreur (404). Les requêtes qui modifient la base se rejouent
+les cas d'erreur (404, 400, 409). Les requêtes qui modifient la base se rejouent
 après un redémarrage : la base repart de `data.sql`.
 
 ## Corrigés

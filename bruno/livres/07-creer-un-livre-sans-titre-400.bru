@@ -1,0 +1,19 @@
+meta {
+  name: Créer un livre sans titre (400)
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:8080/api/livres
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titre": "",
+    "auteur": "Albert Camus",
+    "annee": 2000
+  }
+}
