@@ -1,0 +1,17 @@
+meta {
+  name: Créer un auteur
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/auteurs
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nom": "Émile Zola"
+  }
+}

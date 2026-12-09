@@ -1,4 +1,8 @@
-INSERT INTO livre (titre, auteur, annee, disponible) VALUES ('Les Misérables', 'Victor Hugo', 1862, TRUE);
-INSERT INTO livre (titre, auteur, annee, disponible) VALUES ('Notre-Dame de Paris', 'Victor Hugo', 1831, TRUE);
-INSERT INTO livre (titre, auteur, annee, disponible) VALUES ('Le Petit Prince', 'Antoine de Saint-Exupéry', 1943, FALSE);
-INSERT INTO livre (titre, auteur, annee, disponible) VALUES ('L''Étranger', 'Albert Camus', 1942, TRUE);
+INSERT INTO auteur (nom) VALUES ('Victor Hugo');
+INSERT INTO auteur (nom) VALUES ('Antoine de Saint-Exupéry');
+INSERT INTO auteur (nom) VALUES ('Albert Camus');
+
+INSERT INTO livre (titre, annee, disponible, auteur_id) VALUES ('Les Misérables', 1862, TRUE, 1);
+INSERT INTO livre (titre, annee, disponible, auteur_id) VALUES ('Notre-Dame de Paris', 1831, TRUE, 1);
+INSERT INTO livre (titre, annee, disponible, auteur_id) VALUES ('Le Petit Prince', 1943, FALSE, 2);
+INSERT INTO livre (titre, annee, disponible, auteur_id) VALUES ('L''Étranger', 1942, TRUE, 3);

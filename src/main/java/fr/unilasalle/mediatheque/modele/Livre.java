@@ -4,7 +4,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Livre {
@@ -16,7 +18,11 @@ public class Livre {
     @NotBlank
     private String titre;
 
-    private String auteur;
+    // Plusieurs livres peuvent avoir le même auteur
+    @ManyToOne
+    @NotNull
+    private Auteur auteur;
+
     private int annee;
 
     // Un livre est disponible quand on vient de l'ajouter
@@ -26,7 +32,7 @@ public class Livre {
     public Livre() {
     }
 
-    public Livre(String titre, String auteur, int annee) {
+    public Livre(String titre, Auteur auteur, int annee) {
         this.titre = titre;
         this.auteur = auteur;
         this.annee = annee;
@@ -44,11 +50,11 @@ public class Livre {
         this.titre = titre;
     }
 
-    public String getAuteur() {
+    public Auteur getAuteur() {
         return auteur;
     }
 
-    public void setAuteur(String auteur) {
+    public void setAuteur(Auteur auteur) {
         this.auteur = auteur;
     }
 
