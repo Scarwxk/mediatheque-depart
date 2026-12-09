@@ -1,22 +1,10 @@
-# Médiathèque : projet de départ
+# Médiathèque : corrigé de l'étape 5
 
-Projet de départ du module POO & Java (UniLaSalle Amiens, I3ARIOC 2026-2027).
-Spring Boot 4, Java 25, Maven.
+Projet du module POO & Java (UniLaSalle Amiens, I3ARIOC 2026-2027).
+Spring Boot 4, Java 25, Maven, base H2 en mémoire.
 
-**Branche `etape-4` : le corrigé de la séance M4.** La classe `Livre`, le
-contrôleur `LivreController` avec `GET /api/livres` et `GET /api/livres/compte`,
-et une collection Bruno dans `bruno/`.
-
-## Récupérer le projet
-
-Le bouton **Use this template** en haut de cette page crée une copie dans votre
-compte GitHub. Clonez ensuite votre copie :
-
-```bash
-git clone https://github.com/votre-compte/mediatheque.git
-```
-
-Sans compte GitHub : **Code > Download ZIP**, puis décompressez l'archive.
+**Branche `etape-5` : le corrigé de la séance M5.** Par rapport à
+`etape-4` : l'entité `Livre` en base H2, le repository JPA, le CRUD complet, `data.sql`, la console H2 et la recherche par mot.
 
 ## Ouvrir dans IntelliJ IDEA
 
@@ -39,36 +27,47 @@ Sans IntelliJ, depuis le dossier du projet :
 ## Contenu
 
 ```
-pom.xml                         le projet pour Maven : Java 25, dépendances
+pom.xml                             le projet pour Maven : Java 25, dépendances
 src/main/java/fr/unilasalle/mediatheque/
-    MediathequeApplication.java le point de départ, à ne pas modifier
-    modele/Livre.java           un livre : titre, auteur, année
-    web/LivreController.java    les adresses /api/livres
+    MediathequeApplication.java     le point de départ, à ne pas modifier
+    modele/
+        Livre.java                  l'entité Livre, une table de la base
+    repository/
+        LivreRepository.java        l'accès à la table livre
+    web/
+        LivreController.java        les adresses /api/livres
 src/main/resources/
-    application.properties      les réglages
-bruno/                          les requêtes à ouvrir dans Bruno
+    application.properties          les réglages
+    data.sql                        les données chargées à chaque démarrage
+bruno/                              les requêtes à ouvrir dans Bruno
 ```
 
 ## Adresses
 
-| Méthode | URL | Rôle | Réponse |
-|---|---|---|---|
-| GET | `/api/livres` | Liste des livres | `[{"titre":"Les Misérables","auteur":"Victor Hugo","annee":1862}, ...]` |
-| GET | `/api/livres/compte` | Nombre de livres | `3` |
+| Méthode | URL | Rôle |
+|---|---|---|
+| GET | `/api/livres` | Liste des livres |
+| GET | `/api/livres/compte` | Nombre de livres |
+| GET | `/api/livres/recherche?mot=prince` | Livres dont le titre contient le mot |
+| GET | `/api/livres/{id}` | Un livre (404 s'il n'existe pas) |
+| POST | `/api/livres` | Crée un livre (201) |
+| PUT | `/api/livres/{id}` | Modifie un livre |
+| DELETE | `/api/livres/{id}` | Supprime un livre (204) |
+
+## Base de données
+
+H2 en mémoire : la base est recréée à chaque lancement à partir de `src/main/resources/data.sql`.
+Console H2 : http://localhost:8080/h2-console, URL JDBC `jdbc:h2:mem:mediatheque`, utilisateur `sa`, sans mot de passe.
+
+## Bruno
 
 Dans Bruno : **Open Collection**, puis choisissez le dossier `bruno/` du projet.
-
-Toutes vos classes vont dans `fr.unilasalle.mediatheque` ou un de ses
-sous-packages. En dehors, Spring ne les voit pas.
+Une requête par adresse, rangées dans `livres/`, y compris
+les cas d'erreur (404). Les requêtes qui modifient la base se rejouent
+après un redémarrage : la base repart de `data.sql`.
 
 ## Corrigés
 
-Le corrigé de chaque séance est publié après la séance, sur une branche :
-`etape-4` pour M4, et ainsi de suite. Sur GitHub, choisissez la branche dans le
-menu **main** en haut à gauche ; **Code > Download ZIP** télécharge alors le
-corrigé. Avec Git :
-
-```bash
-git fetch https://github.com/Scarwxk/mediatheque-depart.git etape-4
-git checkout -b etape-4 FETCH_HEAD
-```
+Le corrigé de chaque séance est sur une branche : `etape-4` pour M4, et ainsi
+de suite. Sur GitHub, choisissez la branche dans le menu des branches en haut à
+gauche ; **Code > Download ZIP** télécharge alors le corrigé.

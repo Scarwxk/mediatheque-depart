@@ -1,0 +1,19 @@
+meta {
+  name: Modifier un livre
+  type: http
+  seq: 7
+}
+
+put {
+  url: http://localhost:8080/api/livres/2
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "titre": "Notre-Dame de Paris",
+    "auteur": "Victor Hugo",
+    "annee": 1832
+  }
+}
